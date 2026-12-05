@@ -46,7 +46,7 @@ fun AppNavigation() {
                 val backStackEntry by navController.currentBackStackEntryAsState()
                 val destinoActual = backStackEntry?.destination
 
-                Pantalla.pestañas.forEach { pantalla ->
+                Pantalla.pestanas.forEach { pantalla ->
                     val seleccionada = destinoActual?.hierarchy?.any { it.route == pantalla.ruta } == true
                     NavigationBarItem(
                         selected = seleccionada,

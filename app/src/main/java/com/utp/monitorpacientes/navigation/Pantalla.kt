@@ -21,6 +21,6 @@ sealed class Pantalla(
     data object Reportes : Pantalla("reportes", "Reportes", Icons.Filled.Cloud, Icons.Outlined.Cloud)
 
     companion object {
-        val pestañas: List<Pantalla> by lazy { listOf(Monitoreo, Pacientes, Reportes) }
+        val pestanas: List<Pantalla> by lazy { listOf(Monitoreo, Pacientes, Reportes) }
     }
 }
