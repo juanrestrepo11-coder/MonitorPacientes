@@ -169,19 +169,22 @@ private fun DatosSensor(state: SensorUiState, onLimpiar: () -> Unit) {
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                // El estado va debajo del número para que no se parta en dos líneas
                 Column {
                     Text("Magnitud |a|", style = MaterialTheme.typography.labelLarge)
                     Text(
                         formato(state.actual.magnitud) + " m/s²",
                         style = MaterialTheme.typography.headlineMedium,
-                        fontFamily = FontFamily.Monospace
+                        fontFamily = FontFamily.Monospace,
+                        maxLines = 1
+                    )
+                    Text(
+                        if (abs(state.actual.magnitud - SensorManager.GRAVITY_EARTH) < 1.0f) "En reposo" else "En movimiento",
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.primary,
+                        maxLines = 1
                     )
                 }
-                Text(
-                    if (abs(state.actual.magnitud - SensorManager.GRAVITY_EARTH) < 1.0f) "En reposo" else "En movimiento",
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary
-                )
             }
         }
 
