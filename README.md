@@ -122,13 +122,35 @@ flowchart LR
 
 ## 📸 Evidencias
 
-| Monitoreo (acelerómetro) | Pacientes (Room) | Reportes (Retrofit) |
-|---|---|---|
-| ![Monitoreo](docs/capturas/monitoreo.png) | ![Pacientes](docs/capturas/pacientes.png) | ![Reportes](docs/capturas/reportes.png) |
+Pruebas realizadas en un **Samsung Galaxy A01 (SM-A015M, Android 12)**.
 
-**Demostración completa:**
+### 📍 Pestaña 1 — Monitoreo (acelerómetro)
 
-![Demo](docs/capturas/demo.gif)
+| Lecturas X, Y, Z y señal en tiempo real | Sensor activo (escuchando) |
+|:---:|:---:|
+| <img src="docs/capturas/monitoreo.jpg" width="250"> | <img src="docs/capturas/monitoreo_estado.jpg" width="250"> |
+
+**Liberación del sensor con `DisposableEffect`** (Logcat, filtro `tag:MonitoreoScreen`): al cambiar de pestaña o minimizar la app el acelerómetro se libera, y al volver se registra de nuevo.
+
+![Logcat sensor](docs/capturas/logcat_sensor.png)
+
+> Que a veces aparezca "LIBERADO" dos veces seguidas es esperado: al cambiar de pestaña primero llega `ON_PAUSE` del ciclo de vida de la pestaña y luego se ejecuta `onDispose`. `unregisterListener` sobre un listener ya liberado no tiene efecto.
+
+### 💾 Pestaña 2 — Pacientes (Room / SQLite)
+
+| Formulario de registro | Lista reactiva (`Flow`) | Eliminación con confirmación |
+|:---:|:---:|:---:|
+| <img src="docs/capturas/pacientes_formulario.jpg" width="250"> | <img src="docs/capturas/pacientes.jpg" width="250"> | <img src="docs/capturas/pacientes_eliminar.jpg" width="250"> |
+
+Los pacientes se conservan al cerrar y volver a abrir la app (persistencia en SQLite).
+
+### 🌐 Pestaña 3 — Reportes (Retrofit + Corrutinas)
+
+| Éxito: `GET /posts` (100) | Nuevo reporte (`POST`) | Reporte publicado (id 101) | Error: sin conexión |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/capturas/reportes.jpg" width="200"> | <img src="docs/capturas/reportes_post_formulario.jpg" width="200"> | <img src="docs/capturas/reportes_post.jpg" width="200"> | <img src="docs/capturas/reportes_error.jpg" width="200"> |
+
+El estado **Error ❌** se probó con el modo avión activado; el botón *Reintentar* vuelve a hacer la petición (estado **Cargando ⏳**) y regresa a **Exito ✅**.
 
 ---
 
