@@ -6,10 +6,11 @@ Aplicación Android modular en **Kotlin** y **Jetpack Compose** que aplica la ar
 
 ## 👥 Integrantes
 
-| Nombre completo | Código |
-|---|---|
-| Andrés Felipe Restrepo Parra | 1107838965 |
-| _(Nombre completo del compañero, si es en pareja)_ | _(código)_ |
+| Nombre completo |
+|---|
+| Juan Pablo Restrepo Parra |
+| Andrés Felipe Restrepo Parra |
+| José Eduardo Utima |
 
 ---
 
@@ -171,7 +172,7 @@ El estado **Error ❌** se probó con el modo avión activado; el botón *Reinte
 
 1. Clonar el repositorio:
    ```bash
-   git clone https://github.com/Anfere28/MonitorPacientes.git
+   git clone https://github.com/juanrestrepo11-coder/MonitorPacientes.git
    ```
 2. Abrir la carpeta en **Android Studio** y esperar el *Gradle Sync*.
 3. Ejecutar en un teléfono físico (recomendado para el acelerómetro) o en un emulador.
